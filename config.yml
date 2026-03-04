@@ -1,0 +1,85 @@
+gui:
+  # Disable tree view — show flat file list with single-line names
+  showFileTree: false
+  showRootItemInFileTree: false
+
+  # Hide clutter to maximize space
+  showListFooter: false
+  showCommandLog: false
+  showBottomLine: false
+  showRandomTip: false
+  showPanelJumps: false
+  showNumstatInFilesView: false
+
+  # Side panel takes more space (default 0.3333)
+  sidePanelWidth: 0.8
+  expandFocusedSidePanel: true
+  expandedSidePanelWeight: 3
+
+  # Start in half-screen mode for wider side panels
+  screenMode: full
+
+  # Commit display settings
+  commitLength:
+    show: false
+  commitHashLength: 8
+  commitAuthorShortLength: 2
+  commitAuthorLongLength: 10
+
+  # Show branch commit hash for identification
+  showBranchCommitHash: true
+
+  # Show divergence info
+  showDivergenceFromBaseBranch: arrowAndNumber
+
+  # Minimal border to save space
+  border: single
+
+  # No animation overhead
+  animateExplosion: false
+
+  # Status panel as minimal
+  statusPanelView: allBranchesLog
+
+  # Short time format
+  shortTimeFormat: "15:04"
+  timeFormat: "Jan 02"
+
+  # Icon support if nerd fonts available
+  showIcons: true
+  nerdFontsVersion: "3"
+  showFileIcons: true
+
+git:
+  # Compact branch log
+  branchLogCmd: >-
+    git log --graph --color=always --abbrev-commit --decorate
+    --date=relative --pretty=format:'%C(yellow)%h%C(reset) %C(cyan)%an%C(reset) %s %C(green)(%cr)%C(reset)%C(auto)%d%C(reset)'
+    {{branchName}} --
+
+  # Compact all-branches log
+  allBranchesLogCmds:
+    - >-
+      git log --graph --all --color=always --abbrev-commit --decorate
+      --date=relative --pretty=format:'%C(yellow)%h%C(reset) %C(cyan)%an%C(reset) %s %C(green)(%cr)%C(reset)%C(auto)%d%C(reset)'
+
+  log:
+    order: topo-order
+    showGraph: when-maximised
+    showWholeGraph: false
+
+  # Sort branches by most recent
+  localBranchSortOrder: date
+  remoteBranchSortOrder: date
+
+  # Auto-refresh
+  autoFetch: true
+  autoRefresh: true
+
+  # Shorter copied hashes
+  truncateCopiedCommitHashesTo: 8
+
+# Suppress popups
+disableStartupPopups: true
+confirmOnQuit: false
+quitOnTopLevelReturn: true
